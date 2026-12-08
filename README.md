@@ -4,7 +4,7 @@
   <img src="gai3.png" alt="Gayatri AI Logo" width="130" />
   <h3>Course-Independent Socratic Tutoring Grounded in Institution Knowledge</h3>
   <p><b>A Comprehensive Institutional Demonstration Release (v4.0.0)</b></p>
-  <p><i>This project has been developed under Dbert Internship Program. (<a href="https://dbert.online">dbert.online</a>)</i></p>
+  <p><i>This project has been developed under Dbert Internship Program. (<a href="https://dbert.in">dbert.in</a>)</i></p>
 
   <p>
     <a href="#-release-artifacts"><img src="https://img.shields.io/badge/Release-v4.0.0%20Platform%20Edition-e94560.svg" alt="Release v4.0.0" /></a>
@@ -143,7 +143,7 @@ Upload custom syllabus notes or lecture handouts (PDF/DOCX/TXT). The platform ex
 
 ## 🎓 Program Attribution & Release Reference
 
-This project has been developed under the **Dbert Internship Program** ([dbert.online](https://dbert.online)).
+This project has been developed under the **Dbert Internship Program** ([dbert.in](https://dbert.in)).
 
 - **Authoritative Release Contract:** `DEMO_RELEASE_CONTRACT.md` (Commit: `eee87194be0e69fa0f11923d2a59869f0f215816`)
 - **Release Documentation:** See [`RELEASE_NOTES_v4.0.0.md`](RELEASE_NOTES_v4.0.0.md) and [`INSTITUTION_DEMO_GUIDE.md`](INSTITUTION_DEMO_GUIDE.md).
