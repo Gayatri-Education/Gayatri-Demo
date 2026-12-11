@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import math
 import re
 import sys
 from dataclasses import dataclass, field
@@ -122,11 +123,48 @@ class TopicPriorityModel:
         trend_threshold: float = 0.05,
         min_topic_samples: int = 5,
     ):
+        numeric_options = {
+            "half_life": half_life,
+            "w_repetition": w_repetition,
+            "w_overdue": w_overdue,
+            "trend_threshold": trend_threshold,
+        }
+        for name, value in numeric_options.items():
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+                raise ValueError(f"{name} must be a finite number.")
+
+        if half_life <= 0:
+            raise ValueError("half_life must be greater than zero.")
+        if w_repetition < 0 or w_overdue < 0 or (w_repetition + w_overdue) <= 0:
+            raise ValueError("Weights must be non-negative and not both zero.")
+        if trend_threshold < 0:
+            raise ValueError("trend_threshold must be non-negative.")
+
+        if isinstance(min_absent_years, bool) or not isinstance(min_absent_years, int) or min_absent_years < 0:
+            raise ValueError("min_absent_years must be a non-negative integer.")
+        if isinstance(max_absent_years, bool) or not isinstance(max_absent_years, int) or max_absent_years <= 0:
+            raise ValueError("max_absent_years must be a positive integer.")
+        if max_absent_years < min_absent_years:
+            raise ValueError("max_absent_years must be greater than or equal to min_absent_years.")
+        if isinstance(boost_cutoff_years, bool) or not isinstance(boost_cutoff_years, int) or boost_cutoff_years < min_absent_years:
+            raise ValueError("boost_cutoff_years must be an integer greater than or equal to min_absent_years.")
+        if (
+            isinstance(importance_quantile, bool)
+            or not isinstance(importance_quantile, (int, float))
+            or not math.isfinite(importance_quantile)
+            or not 0 <= importance_quantile <= 1
+        ):
+            raise ValueError("importance_quantile must be between 0 and 1.")
+        if isinstance(min_topic_samples, bool) or not isinstance(min_topic_samples, int) or min_topic_samples <= 0:
+            raise ValueError("min_topic_samples must be a positive integer.")
+        if target_year is not None and (
+            isinstance(target_year, bool) or not isinstance(target_year, int)
+        ):
+            raise ValueError("target_year must be an integer.")
+
         rows = _clean_rows(records)
         if not rows:
             raise ValueError("No usable records (need 'chapter' and 'year').")
-        if w_repetition < 0 or w_overdue < 0 or (w_repetition + w_overdue) == 0:
-            raise ValueError("Weights must be non-negative and not both zero.")
 
         self.all_years = sorted({y for _, y, _ in rows})
         self.target_year = target_year if target_year is not None else self.all_years[-1] + 1
@@ -357,8 +395,16 @@ class QuestionValidator:
         similarity_threshold: float = 0.88,
         reject_compound_options: bool = True,
     ):
+        if (
+            isinstance(similarity_threshold, bool)
+            or not isinstance(similarity_threshold, (int, float))
+            or not math.isfinite(similarity_threshold)
+            or not 0 <= similarity_threshold <= 1
+        ):
+            raise ValueError("similarity_threshold must be between 0 and 1.")
+
         self.embedding_model_name = embedding_model_name
-        self.similarity_threshold = similarity_threshold
+        self.similarity_threshold = float(similarity_threshold)
         self.reject_compound_options = reject_compound_options
 
         self.bank_path: Optional[Path] = Path(processed_bank_path) if processed_bank_path else None
