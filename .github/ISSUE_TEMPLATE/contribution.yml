@@ -1,0 +1,41 @@
+name: Engineering Contribution / Feature Proposal
+description: Propose a scoped bugfix, security check, test, or feature PR for DBERT review.
+title: "[feat|fix|test|docs]: <short summary>"
+body:
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track / Domain
+      options:
+        - Full Stack Development
+        - AI Agent Development
+        - Generative AI
+        - Machine Learning
+        - Data Analytics
+        - Python Automation
+        - DevOps & Cloud
+        - Cybersecurity & AppSec
+        - UI/UX Design
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What problem or gap does this address on https://dbert.in or https://lms.dbert.in?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution & Files
+      description: Briefly describe the minimal change and files you will modify.
+    validations:
+      required: true
+  - type: textarea
+    id: test_plan
+    attributes:
+      label: Test Plan
+      description: How will you verify correctness (unit test, pytest, tsc/lint, or screenshot)?
+    validations:
+      required: true
