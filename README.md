@@ -7,6 +7,7 @@
   <p><i>This project has been developed under Dbert Internship Program. (<a href="https://dbert.in">dbert.in</a>)</i></p>
 
   <p>
+    <a href="https://dbert.in/verify/CERT-DBERT-2026-DA-027"><img src="https://img.shields.io/badge/DBERT-Verified%20Credential-0ea5e9.svg" alt="DBERT verified credential" /></a>
     <a href="#-release-artifacts"><img src="https://img.shields.io/badge/Release-v4.0.0%20Platform%20Edition-e94560.svg" alt="Release v4.0.0" /></a>
     <img src="https://img.shields.io/badge/Inference-100%25%20Offline%20(Local)-success.svg" alt="100% Offline" />
     <img src="https://img.shields.io/badge/Security-Zero%20Data%20Egress-blue.svg" alt="Zero Data Egress" />
@@ -143,6 +144,7 @@ Upload custom syllabus notes or lecture handouts (PDF/DOCX/TXT). The platform ex
 
 ## 🎓 Program Attribution & Release Reference
 
+- **Verified credential:** [Vishwajeet Shinde — Data Analyst](https://dbert.in/verify/CERT-DBERT-2026-DA-027).
 This project has been developed under the **Dbert Internship Program** ([dbert.in](https://dbert.in)).
 
 - **Authoritative Release Contract:** `DEMO_RELEASE_CONTRACT.md` (Commit: `eee87194be0e69fa0f11923d2a59869f0f215816`)
